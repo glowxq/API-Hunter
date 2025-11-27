@@ -1,0 +1,104 @@
+{
+    "version": "1.0",
+    "exportTime": "2025-10-26T11:29:14.780Z",
+    "config": {
+      "apiPrefixes": [
+        "api-admin-*.example.*",
+        "service*.example.*"
+      ],
+      "includeSuccessRequests": true,
+      "onlyRecordFetchXHR": true,
+      "maxRecords": 1000,
+      "autoExport": false,
+      "enableConsoleLog": false,
+      "urlReplaceRules": [
+        {
+          "enabled": true,
+          "from": "*/store",
+          "to": "http://localhost:8867"
+        },
+        {
+          "enabled": true,
+          "from": "*/admin",
+          "to": "http://localhost:8877"
+        }
+      ],
+      "responseValidationRules": [
+        {
+          "enabled": true,
+          "expectedValue": "0",
+          "key": "code",
+          "operator": "equals"
+        }
+      ],
+      "quickCopyConfig": {
+        "enableDebugInfo": true,
+        "responseBodyField": "requestId",
+        "responseHeaderField": "X-Trace-Id"
+      },
+      "issueReportConfig": {
+        "enabled": true,
+        "reportUrl": "https://arashivision.feishu.cn/share/base/form/shrcnK4jS6dic6VvibJQYj2UVHe",
+        "logConfigs": [
+          {
+            "name": "hk-prod-2",
+            "requestUrls": [
+              "https://service-g.example.com",
+              "https://service-admin-g.example.cn"
+            ],
+            "logService": "https://devops-grafana-cn.example.com/d/bdpzp3w3jkt8ga/logs-explorer-namespace?orgId=1&from=now-30m&to=now&timezone=browser&var-DS_LOGS=P927F6C9C0E9E772A&var-namespace=service&var-query=${traceId}&var-Filters="
+          },
+          {
+            "name": "hk-prod",
+            "requestUrls": [
+              "https://service.example.com",
+              "https://service-c.example.com",
+              "https://service-admin-c.example.cn"
+            ],
+            "logService": "https://sls.console.aliyun.com/lognext/project/k8s-log-c16b25c8890df4764b792c5000319cdbd/logsearch/apps-o-log?slsRegion=cn-hongkong"
+          },
+          {
+            "name": "hk-test-1",
+            "requestUrls": [
+              "https://service-test.example.com",
+              "https://service-test-c.example.com",
+              "https://api-admin-test-c.example.cn"
+            ],
+            "logService": "https://devops-grafana-cn.example.com/d/bdpzp3w3jkt8ga/logs-explorer-namespace?orgId=1&from=now-1h&to=now&timezone=browser&var-DS_LOGS=PA99883C6F9B009D4&var-namespace=test&var-query=${traceId}&var-Filters="
+          },
+          {
+            "name": "hk-test-2",
+            "requestUrls": [
+              "https://service-test-g.example.com",
+              "https://api-admin-test-g.example.cn"
+            ],
+            "logService": "https://devops-grafana-cn.example.com/d/bdpzp3w3jkt8ga/logs-explorer-namespace?orgId=1&from=now-1h&to=now&timezone=browser&var-DS_LOGS=PF176D923C98F57BA&var-namespace=test&var-query=${traceId}&var-Filters="
+          }
+        ]
+      },
+      "domainConfig": {
+        "domains": [
+          "store*.example.*",
+          "www*.example.*"
+        ],
+        "enabled": true
+      },
+      "domainBlacklist": {
+        "domains": [
+          "archery.example.cn",
+          "xxljob.example.cn",
+          "devops-grafana-cn.example.com",
+          "grafana.example.cn",
+          "jira.example.com",
+          "gitlab.example.com"
+        ],
+        "enabled": true
+      },
+      "pageBlacklist": {
+        "enabled": true,
+        "pages": [
+          "*/xxl-job-admin/*"
+        ]
+      }
+    }
+  }

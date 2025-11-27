@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "exportTime": "2025-10-26T12:00:00.000Z",
+  "description": "示例配置文件 - 使用百度等公开网站进行测试",
+  "config": {
+    "apiPrefixes": [
+      "*/api/*",
+      "https://www.baidu.com/sugrec",
+      "https://www.baidu.com/s"
+    ],
+    "includeSuccessRequests": true,
+    "onlyRecordFetchXHR": true,
+    "maxRecords": 1000,
+    "autoExport": false,
+    "enableConsoleLog": false,
+    "urlReplaceRules": [
+      {
+        "enabled": false,
+        "from": "https://www.baidu.com",
+        "to": "http://localhost:8080",
+        "description": "将百度请求重定向到本地环境（示例）"
+      },
+      {
+        "enabled": false,
+        "from": "*/api/v1/*",
+        "to": "http://localhost:3000/api/v1",
+        "description": "API v1版本重定向到本地"
+      }
+    ],
+    "responseValidationRules": [
+      {
+        "enabled": true,
+        "key": "code",
+        "operator": "equals",
+        "expectedValue": "0",
+        "description": "验证响应code字段是否为0"
+      },
+      {
+        "enabled": false,
+        "key": "status",
+        "operator": "equals",
+        "expectedValue": "success",
+        "description": "验证响应status字段是否为success"
+      }
+    ],
+    "quickCopyConfig": {
+      "enableDebugInfo": true,
+      "responseBodyField": "traceId",
+      "responseHeaderField": "X-Request-Id",
+      "description": "快速复制配置 - 包含追踪ID"
+    },
+    "issueReportConfig": {
+      "enabled": false,
+      "reportUrl": "",
+      "logConfigs": [
+        {
+          "name": "示例配置",
+          "requestUrls": [
+            "https://api.example.com",
+            "https://service.example.com"
+          ],
+          "logService": "https://logs.example.com/search?query=${traceId}"
+        }
+      ],
+      "description": "问题反馈配置（可选）- logConfigs 用于配置日志排查链接"
+    },
+    "domainConfig": {
+      "enabled": true,
+      "domains": [
+        "*.baidu.com",
+        "localhost",
+        "127.0.0.1"
+      ],
+      "description": "只监听这些域名的请求"
+    },
+    "domainBlacklist": {
+      "enabled": true,
+      "domains": [
+        "analytics.google.com",
+        "www.google-analytics.com"
+      ],
+      "description": "不监听这些域名的请求（黑名单）"
+    },
+    "pageBlacklist": {
+      "enabled": false,
+      "pages": [],
+      "description": "不在这些页面监听请求"
+    }
+  }
+}
+

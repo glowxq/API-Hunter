@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "接口猎手 API Hunter",
+  "version": "4.0.0",
+  "description": "专业的API调试工具，捕捉接口异常，快速定位问题",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "接口猎手 API Hunter",
+    "default_icon": {
+      "16": "logo.png",
+      "32": "logo.png",
+      "48": "logo.png",
+      "128": "logo.png"
+    }
+  },
+  "icons": {
+    "16": "logo.png",
+    "32": "logo.png",
+    "48": "logo.png",
+    "128": "logo.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["*.js", "*.css", "*.html", "src/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

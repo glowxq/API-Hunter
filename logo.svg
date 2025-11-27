@@ -1,0 +1,284 @@
+<svg width="255" height="255" viewBox="0 0 255 255" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 主渐变：青绿色系 -->
+    <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#009688;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#26A69A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4DB6AC;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- 萤火虫发光渐变 -->
+    <radialGradient id="fireflyGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFD54F;stop-opacity:1" />
+      <stop offset="30%" style="stop-color:#009688;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#009688;stop-opacity:0" />
+    </radialGradient>
+
+    <!-- 萤火虫身体渐变 -->
+    <linearGradient id="fireflyBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#004D40;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00695C;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- 波浪圆圈渐变 -->
+    <radialGradient id="waveGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#009688;stop-opacity:0" />
+      <stop offset="70%" style="stop-color:#009688;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#009688;stop-opacity:0" />
+    </radialGradient>
+
+    <!-- 发光效果滤镜 -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- 强发光效果 -->
+    <filter id="strongGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- 超强发光效果 -->
+    <filter id="superGlow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 波浪圆圈动画 - 外层 -->
+  <circle cx="127.5" cy="127.5" r="120" fill="none" stroke="url(#waveGradient)" stroke-width="2" opacity="0.6">
+    <animate attributeName="r" values="120;140;120" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.6;0.2;0.6" dur="4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- 波浪圆圈动画 - 中层 -->
+  <circle cx="127.5" cy="127.5" r="100" fill="none" stroke="url(#waveGradient)" stroke-width="3" opacity="0.4">
+    <animate attributeName="r" values="100;130;100" dur="3.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.4;0.1;0.4" dur="3.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- 波浪圆圈动画 - 内层 -->
+  <circle cx="127.5" cy="127.5" r="80" fill="none" stroke="url(#waveGradient)" stroke-width="4" opacity="0.3">
+    <animate attributeName="r" values="80;110;80" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.3;0.05;0.3" dur="3s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- 背景圆形 -->
+  <circle cx="127.5" cy="127.5" r="60" fill="url(#iconGradient)" opacity="0.08"
+          stroke="url(#iconGradient)" stroke-width="2">
+    <animate attributeName="opacity" values="0.08;0.15;0.08" dur="5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- 中心主萤火虫 - 最大最亮 -->
+  <g transform="translate(127.5, 127.5)">
+    <!-- 萤火虫发光光晕 - 增强版 -->
+    <circle cx="0" cy="0" r="20" fill="url(#fireflyGlow)" opacity="0.9" filter="url(#superGlow)">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="18;22;18" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <!-- 萤火虫身体 -->
+    <ellipse cx="0" cy="0" rx="5" ry="7" fill="url(#fireflyBody)">
+      <animate attributeName="ry" values="7;8;7" dur="3s" repeatCount="indefinite"/>
+    </ellipse>
+    <!-- 萤火虫发光点 - 增强荧光效果 -->
+    <circle cx="0" cy="2" r="3" fill="#FFD54F" opacity="1" filter="url(#strongGlow)">
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="1.2s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="2.5;3.5;2.5" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <!-- 萤火虫翅膀 - 动态效果 -->
+    <ellipse cx="-4" cy="-2" rx="2.5" ry="5" fill="#009688" opacity="0.5">
+      <animateTransform attributeName="transform" type="rotate" values="0;5;-5;0" dur="0.8s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="4" cy="-2" rx="2.5" ry="5" fill="#009688" opacity="0.5">
+      <animateTransform attributeName="transform" type="rotate" values="0;-5;5;0" dur="0.8s" repeatCount="indefinite"/>
+    </ellipse>
+    <!-- 萤火虫触角 - 增强发光 -->
+    <line x1="-1" y1="-5" x2="-2.5" y2="-7" stroke="#00695C" stroke-width="0.8"/>
+    <line x1="1" y1="-5" x2="2.5" y2="-7" stroke="#00695C" stroke-width="0.8"/>
+    <circle cx="-2.5" cy="-7" r="0.8" fill="#FFD54F" opacity="0.9" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="2.5" cy="-7" r="0.8" fill="#FFD54F" opacity="0.9" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- 左上萤火虫 - 增强版 -->
+  <g transform="translate(80, 80)">
+    <circle cx="0" cy="0" r="12" fill="url(#fireflyGlow)" opacity="0.7" filter="url(#strongGlow)">
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="2.3s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="10;14;10" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="0" cy="0" rx="3.5" ry="5" fill="url(#fireflyBody)">
+      <animateTransform attributeName="transform" type="rotate" values="0;2;-2;0" dur="4s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle cx="0" cy="1.8" r="2.2" fill="#26A69A" opacity="0.95" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="-3" cy="-1.8" rx="1.8" ry="3.5" fill="#4DB6AC" opacity="0.5">
+      <animateTransform attributeName="transform" type="rotate" values="0;8;-8;0" dur="1.2s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="3" cy="-1.8" rx="1.8" ry="3.5" fill="#4DB6AC" opacity="0.5">
+      <animateTransform attributeName="transform" type="rotate" values="0;-8;8;0" dur="1.2s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+
+  <!-- 右上萤火虫 - 增强版 -->
+  <g transform="translate(175, 80)">
+    <circle cx="0" cy="0" r="10" fill="url(#fireflyGlow)" opacity="0.8" filter="url(#strongGlow)">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.8s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="8;12;8" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="0" cy="0" rx="3" ry="4.5" fill="url(#fireflyBody)">
+      <animateTransform attributeName="transform" type="rotate" values="0;-3;3;0" dur="3.5s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle cx="0" cy="1.2" r="2" fill="#4DB6AC" opacity="0.95" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="-2.5" cy="-1.2" rx="1.5" ry="3" fill="#26A69A" opacity="0.5">
+      <animateTransform attributeName="transform" type="rotate" values="0;6;-6;0" dur="1s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="2.5" cy="-1.2" rx="1.5" ry="3" fill="#26A69A" opacity="0.5">
+      <animateTransform attributeName="transform" type="rotate" values="0;-6;6;0" dur="1s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+
+  <!-- 左下萤火虫 - 增强版 -->
+  <g transform="translate(80, 175)">
+    <circle cx="0" cy="0" r="11" fill="url(#fireflyGlow)" opacity="0.7" filter="url(#strongGlow)">
+      <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="9;13;9" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="0" cy="0" rx="3.2" ry="4.8" fill="url(#fireflyBody)">
+      <animateTransform attributeName="transform" type="rotate" values="0;1.5;-1.5;0" dur="4.5s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle cx="0" cy="1.5" r="2.1" fill="#FFD54F" opacity="0.95" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="1.7s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="-2.8" cy="-1.5" rx="1.6" ry="3.2" fill="#80CBC4" opacity="0.5">
+      <animateTransform attributeName="transform" type="rotate" values="0;7;-7;0" dur="1.3s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="2.8" cy="-1.5" rx="1.6" ry="3.2" fill="#80CBC4" opacity="0.5">
+      <animateTransform attributeName="transform" type="rotate" values="0;-7;7;0" dur="1.3s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+
+  <!-- 右下萤火虫 - 增强版 -->
+  <g transform="translate(175, 175)">
+    <circle cx="0" cy="0" r="9" fill="url(#fireflyGlow)" opacity="0.6" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2.1s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="7;11;7" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="0" cy="0" rx="2.8" ry="4" fill="url(#fireflyBody)">
+      <animateTransform attributeName="transform" type="rotate" values="0;-2;2;0" dur="3.8s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle cx="0" cy="1.2" r="1.8" fill="#26A69A" opacity="0.9" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.5;0.95;0.5" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="-2.2" cy="-1.2" rx="1.2" ry="2.5" fill="#4DB6AC" opacity="0.5">
+      <animateTransform attributeName="transform" type="rotate" values="0;5;-5;0" dur="1.1s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="2.2" cy="-1.2" rx="1.2" ry="2.5" fill="#4DB6AC" opacity="0.5">
+      <animateTransform attributeName="transform" type="rotate" values="0;-5;5;0" dur="1.1s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+
+  <!-- 额外的小萤火虫点缀 - 增强版 -->
+  <!-- 上方小萤火虫 -->
+  <g transform="translate(127.5, 50)">
+    <circle cx="0" cy="0" r="6" fill="url(#fireflyGlow)" opacity="0.5" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.3;0.6;0.3" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="5;7;5" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="0" cy="0" rx="2" ry="2.5" fill="url(#fireflyBody)">
+      <animateTransform attributeName="transform" type="rotate" values="0;3;-3;0" dur="5s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle cx="0" cy="0.8" r="1.3" fill="#FFD54F" opacity="0.8" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="1.9s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- 下方小萤火虫 -->
+  <g transform="translate(127.5, 205)">
+    <circle cx="0" cy="0" r="6" fill="url(#fireflyGlow)" opacity="0.5" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="5;7;5" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="0" cy="0" rx="2" ry="2.5" fill="url(#fireflyBody)">
+      <animateTransform attributeName="transform" type="rotate" values="0;-2.5;2.5;0" dur="4.5s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle cx="0" cy="0.8" r="1.3" fill="#4DB6AC" opacity="0.8" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="1.4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- 左侧小萤火虫 -->
+  <g transform="translate(50, 127.5)">
+    <circle cx="0" cy="0" r="5" fill="url(#fireflyGlow)" opacity="0.4" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.2;0.5;0.2" dur="2.9s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4;6;4" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="0" cy="0" rx="1.8" ry="2.2" fill="url(#fireflyBody)">
+      <animateTransform attributeName="transform" type="rotate" values="0;2;-2;0" dur="4s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle cx="0" cy="0.6" r="1.1" fill="#26A69A" opacity="0.7" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- 右侧小萤火虫 -->
+  <g transform="translate(205, 127.5)">
+    <circle cx="0" cy="0" r="5" fill="url(#fireflyGlow)" opacity="0.4" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.2;0.5;0.2" dur="2.7s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4;6;4" dur="3.1s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="0" cy="0" rx="1.8" ry="2.2" fill="url(#fireflyBody)">
+      <animateTransform attributeName="transform" type="rotate" values="0;-2.5;2.5;0" dur="3.8s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle cx="0" cy="0.6" r="1.1" fill="#80CBC4" opacity="0.7" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- 飞行轨迹线条 - 模拟萤火虫飞行路径 - 增强版 -->
+  <path d="M70 90 Q110 70 150 100 Q190 140 170 180 Q130 200 90 170 Q60 130 70 90"
+        stroke="url(#iconGradient)" stroke-width="1.2"
+        fill="none" opacity="0.4" stroke-dasharray="4,4">
+    <animate attributeName="opacity" values="0.2;0.5;0.2" dur="4.5s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-dashoffset" values="0;8;0" dur="3s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- 内圈飞行轨迹 -->
+  <path d="M100 110 Q140 100 160 130 Q150 160 120 155 Q100 140 100 110"
+        stroke="url(#iconGradient)" stroke-width="1"
+        fill="none" opacity="0.3" stroke-dasharray="3,3">
+    <animate attributeName="opacity" values="0.1;0.4;0.1" dur="3.5s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-dashoffset" values="0;6;0" dur="2.5s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- 外圈飞行轨迹 -->
+  <path d="M50 60 Q90 40 130 60 Q170 90 160 130 Q140 170 100 180 Q60 170 40 130 Q30 90 50 60"
+        stroke="url(#iconGradient)" stroke-width="0.8"
+        fill="none" opacity="0.25" stroke-dasharray="5,5">
+    <animate attributeName="opacity" values="0.1;0.35;0.1" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-dashoffset" values="0;10;0" dur="4s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- 螺旋轨迹 -->
+  <path d="M127.5 80 Q150 100 140 127.5 Q120 150 127.5 140 Q135 130 127.5 127.5"
+        stroke="url(#waveGradient)" stroke-width="0.6"
+        fill="none" opacity="0.2" stroke-dasharray="2,2">
+    <animate attributeName="opacity" values="0.05;0.25;0.05" dur="5.5s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="rotate" values="0 127.5 127.5;360 127.5 127.5" dur="8s" repeatCount="indefinite"/>
+  </path>
+</svg>
